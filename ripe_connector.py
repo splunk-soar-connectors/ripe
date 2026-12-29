@@ -75,12 +75,12 @@ class RipeConnector(BaseConnector):
 
         try:
             if net_mask:
-                if isinstance(ip_object, ipaddress.IPv4Address) and (
-                    int(net_mask) not in list(range(0, 33))
-                ):
-                    return False
-                elif isinstance(ip_object, ipaddress.IPv6Address) and (
-                    int(net_mask) not in list(range(1, 129))
+                if (
+                    isinstance(ip_object, ipaddress.IPv4Address)
+                    and (int(net_mask) not in list(range(0, 33)))
+                ) or (
+                    isinstance(ip_object, ipaddress.IPv6Address)
+                    and (int(net_mask) not in list(range(1, 129)))
                 ):
                     return False
         except:
