@@ -75,9 +75,13 @@ class RipeConnector(BaseConnector):
 
         try:
             if net_mask:
-                if isinstance(ip_object, ipaddress.IPv4Address) and (int(net_mask) not in list(range(0, 33))):
+                if isinstance(ip_object, ipaddress.IPv4Address) and (
+                    int(net_mask) not in list(range(0, 33))
+                ):
                     return False
-                elif isinstance(ip_object, ipaddress.IPv6Address) and (int(net_mask) not in list(range(1, 129))):
+                elif isinstance(ip_object, ipaddress.IPv6Address) and (
+                    int(net_mask) not in list(range(1, 129))
+                ):
                     return False
         except:
             return False
@@ -88,7 +92,12 @@ class RipeConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         # An html response, treat it like an error
@@ -117,14 +126,21 @@ class RipeConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -159,7 +175,9 @@ class RipeConnector(BaseConnector):
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
-    def _make_rest_call(self, endpoint, action_result, headers=None, params=None, data=None, method="get"):
+    def _make_rest_call(
+        self, endpoint, action_result, headers=None, params=None, data=None, method="get"
+    ):
         config = self.get_config()
 
         resp_json = None
@@ -167,17 +185,28 @@ class RipeConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = self._base_url + endpoint
 
         try:
             r = request_func(  # nosemgrep: python.requests.best-practice.use-timeout.use-timeout
-                url, json=data, headers=headers, verify=config.get("verify_server_cert", True), params=params
+                url,
+                json=data,
+                headers=headers,
+                verify=config.get("verify_server_cert", True),
+                params=params,
             )
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -185,7 +214,9 @@ class RipeConnector(BaseConnector):
         action_result = self.add_action_result(ActionResult(dict(param)))
 
         self.save_progress("Connecting to endpoint")
-        ret_val, _response = self._make_rest_call("/data/blacklist/data.json?resource=1.1.1.1", action_result)
+        ret_val, _response = self._make_rest_call(
+            "/data/blacklist/data.json?resource=1.1.1.1", action_result
+        )
 
         if phantom.is_fail(ret_val):
             self.save_progress("Test Connectivity Failed")
