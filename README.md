@@ -4,7 +4,7 @@ Publisher: Splunk <br>
 Connector Version: 2.1.6 <br>
 Product Vendor: RIPE <br>
 Product Name: RIPE <br>
-Minimum Product Version: 5.0.0
+Minimum Product Version: 7.0.0
 
 This app integrates with RIPE to support investigative actions
 

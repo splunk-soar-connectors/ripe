@@ -14,8 +14,8 @@
     "utctime_updated": "2026-07-20T18:14:30.364452Z",
     "package_name": "phantom_ripe",
     "main_module": "ripe_connector.py",
-    "python_version": "3.9, 3.13",
-    "min_phantom_version": "5.0.0",
+    "python_version": "3.13",
+    "min_phantom_version": "7.0.0",
     "fips_compliant": true,
     "app_wizard_version": "1.0.0",
     "latest_tested_versions": [
@@ -493,9 +493,6 @@
             "versions": "EQ(*)"
         }
     ],
-    "pip39_dependencies": {
-        "wheel": []
-    },
     "pip313_dependencies": {
         "wheel": []
     }
