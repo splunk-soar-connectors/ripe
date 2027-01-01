@@ -1,4 +1,4 @@
-# File: ripe_connector.py
+# This source file is ripe_connector.py.
 #
 # Copyright (c) 2017-2026 Splunk Inc.
 #
@@ -14,7 +14,6 @@
 # and limitations under the License.
 #
 
-# from ripe_consts import *
 import ipaddress
 import json
 
@@ -294,7 +293,6 @@ class RipeConnector(BaseConnector):
         self._base_url = config["base_url"]
         self.set_validator("ipv6", self._is_ip)
         # Optional values should use the .get() function
-        # optional_config_name = config.get('optional_config_name')
 
         return phantom.APP_SUCCESS
 
