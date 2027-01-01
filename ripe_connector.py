@@ -70,7 +70,7 @@ class RipeConnector(BaseConnector):
 
             # Validate IP address
             ip_object = ipaddress.ip_address(ip)
-        except:
+        except BaseException:
             return False
 
         try:
@@ -83,7 +83,7 @@ class RipeConnector(BaseConnector):
                     and (int(net_mask) not in list(range(1, 129)))
                 ):
                     return False
-        except:
+        except BaseException:
             return False
 
         return True
@@ -112,7 +112,7 @@ class RipeConnector(BaseConnector):
             split_lines = error_text.split("\n")
             split_lines = [x.strip() for x in split_lines if x.strip()]
             error_text = "\n".join(split_lines)
-        except:
+        except BaseException:
             error_text = "Cannot parse error details"
 
         message = f"Status Code: {status_code}. Data from server:\n{error_text}\n"
